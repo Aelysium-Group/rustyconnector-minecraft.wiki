@@ -23,6 +23,8 @@ If you run into an issue or need help setting up RC, join our [Discord server](j
 We accept feature requests from paying Discord members!
 Join our [Discord server](join.aelysium.group) and let us know what features you’d like to see!
 
+# FAQ
+
 ## “Why do I have to pay for support? It should be free!”
 Hey everyone, this is Nathan :)
 I’ve been a Minecraft admin for almost 10 years now. I totally understand where everyone is coming from.
