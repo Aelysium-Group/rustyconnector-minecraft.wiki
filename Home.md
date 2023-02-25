@@ -7,7 +7,7 @@ RustyConnector operates via Redis messaging to communicate with sub-servers. Onc
 
 > Collect servers together into server families with built-in load balancing!
 > 
-> Create server-wide, family-wide, and individual server whitelists!
+> Create network-wide, family-wide, and individual server whitelists!
 > 
 > Support for multiple whitelist configurations!
 > 
