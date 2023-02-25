@@ -47,3 +47,8 @@ However, if you ever have legitimate bugs, I believe that support for bug fixing
 To be honest I’m a little scared, I’ve spent lots of time working on this plugin and I don’t want someone else to come and steal all of my hard work. I’ve had a lot of my friends and fellow developers review my code because I want it to be awesome. I can assure you that I’ve tried my best to make sure my code is well written and clean.
 
 In the future I may gain the courage to make it public but for now I’m going to keep my code private.
+
+## “Are you open to being sponsored?”
+Yes! If you’re interested in sponsoring me please get in touch!
+I’ve spent lots of time working on the programs I’ve written and being able to be paid for the time I’ve spent would be wonderful.
+That said, I am my own developer and I have no intentions of changing my policies and way of doing things simply because someone wants me to.
