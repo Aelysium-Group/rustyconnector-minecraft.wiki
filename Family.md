@@ -52,6 +52,7 @@ attempts: 5
    ---| 3. [PrimaryServer2](127.0.0.1:25567) [45 (40 <> 50) w-100]
    ---| 4. [BackupServer1](127.0.0.1:25568) [3 (40 <> 50) w-0]
 ```
+That was probably a little confusing to look at. For a full breakdown of what all the data means you can read [this snippet](https://github.com/Aelysium-Group/rusty-connector/wiki/Family#reading-the-load-balancer-in-the-console).
 
 In the example above, we have four servers registered to a family with a Least Connection Algorithm.
 One of the servers has its own whitelist allowing only VIP players to join it.
