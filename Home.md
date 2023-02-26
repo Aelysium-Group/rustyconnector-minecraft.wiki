@@ -16,7 +16,7 @@ RustyConnector operates via Redis messaging to communicate with sub-servers. Onc
 > Ultra fast data-transmission with Redis integration!
 
 ## Need Support?
-If you run into an issue or need help setting up RC, join our [Discord server](join.aelysium.group) and get support!
+If you run into an issue or need help setting up RC, join our [Discord server](http://join.aelysium.group/) and get support!
 *Support is only provided to paying Discord members.* If you have a bug to report, feel free to open an issue in our Discord! If your bug report falls under a support issue and not an actual bug it will be closed immediately.
 
 ## Want to request a feature?
