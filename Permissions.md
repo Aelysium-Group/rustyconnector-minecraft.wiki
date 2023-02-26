@@ -9,11 +9,9 @@
 ## Player Limits
 `rustyconnector.<family name>.*` | Bypass the hard and soft caps of a specific family.
 
-
 `rustyconnector.softCapBypass` | Bypass the soft-cap of any RC-Paper server.
 
 `rustyconnector.<family name>.softCapBypass` | Bypass the soft-cap of any RC-Paper server inside of a specific family.
-
 
 `rustyconnector.hardCapBypass` | Bypass the hard-cap of any RC-Paper server.
 
