@@ -1,6 +1,11 @@
 ## [Home](https://github.com/Aelysium-Group/rusty-connector/wiki)
 ## [FAQ](https://github.com/Aelysium-Group/rusty-connector/wiki#faq)
 ## [Getting Started](https://github.com/Aelysium-Group/rusty-connector/wiki/Getting-Started-(First-Time))
+  - [Installation](https://github.com/Aelysium-Group/rusty-connector/wiki/Getting-Started-(First-Time))
+  - [How it works](https://github.com/Aelysium-Group/rusty-connector/wiki/Getting-Started-(First-Time)#how-it-works)
+  - [Families](https://github.com/Aelysium-Group/rusty-connector/wiki/Family)
+  - [Whitelists](https://github.com/Aelysium-Group/rusty-connector/wiki/Whitelist)
+  - [Load Balancing](https://github.com/Aelysium-Group/rusty-connector/wiki/Family#load-balancing)
 ## Configs
-- [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs)
-- [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs)
+  - [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs)
+  - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs)
