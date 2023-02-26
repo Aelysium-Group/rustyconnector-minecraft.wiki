@@ -6,7 +6,7 @@ Let's dive in!
 ## How do they work?
 You configure your families in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), from there RustyConnector will create [a custom config](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your family in the `families` folder. This config will allow you to make further edits to your family!
 If you remove a family from [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) that family will no longer be registered on RustyConnector and servers will no longer be able to register to it.
-When you setup your families you must define which family will be your `default-family`. This family is the one that players will automatically load into when they log onto your network.
+When you setup your families you must define which family will be your `root-family`. This is the family that players will automatically load into when they log onto your network.
 
 ## Thinking in terms of "families"
 In traditional Minecraft management, you know each server individually by name and you would send players to a specific server.
