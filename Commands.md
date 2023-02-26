@@ -1,0 +1,17 @@
+`/rc family` | View all registered families.
+
+`/rc family <family name>` | View information about a specific family.
+
+`/rc family <family name> sort` | Tell the family to completely resort itself in accordance with its load-balancing algorithm.
+
+`/rc family <family name> resetIndex` | Reset the family's input to the first server in the family.
+
+`/rc message get <message ID>` | View a specific message.
+
+`/rc message list` | View recent messages that have been processed.
+
+`/rc register all` | Send a request for all servers to register themselves.
+
+`/rc register family <family name>` | Send a request for all servers in a specific family to register themselves.
+
+`/rc reload` | Shows different reload options for you to try.
