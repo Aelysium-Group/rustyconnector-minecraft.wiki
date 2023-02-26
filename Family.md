@@ -78,7 +78,7 @@ The messages in the load balancer console can be cryptic. Consider the following
    ---| 3. [PrimaryServer2](127.0.0.1:25567) [45 (40 <> 50) w-100]
    ---| 4. [BackupServer1](127.0.0.1:25568) [3 (40 <> 50) w-0]
 ```
-Not much is very clear to the human eye. These messages have been written to compress as much useful information together as we can. Because of this so let's look at another version that shows what each data point represents:
+Not much is very clear to the human eye. These messages have been written to compress as much useful information together as we can. Because of this let's look at another version that shows what each data point represents:
 ```yml
    ---| 1. [ server-name ]( address ) [player-count (player-soft-cap <> player-hard-cap) server-weight] <<<<< insertion-point
    ---| 2. [ server-name ]( address ) [player-count (player-soft-cap <> player-hard-cap) server-weight]
