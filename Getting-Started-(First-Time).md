@@ -50,6 +50,7 @@ Load RustyConnector onto your Paper server! Preferably make sure that the RustyC
 - Set `address` to equal what you would normally paste into the `velocity.toml` (for example: `127.0.0.1:25565`)
 - Set `family` to be the same name as the family you want the server to register into on RC-Velocity. If the family doesn't exist on RC-Velocity, RC-Paper will fail to register.
 - Set your player caps to a level that you are happy with.
+- Lastly, update the Redis information so that RC-Paper can connect to the same Redis database as RC-Velocity. (Make sure the `data-channel` option is the same as well! If you left this as default between RC-Velocity and RC-Paper then you have nothing to worry about.)
 - Restart your paper server.
 
 It's important to take note that RC is specifically written in a top-down way. Paper servers never actually know if the Velocity server is listening. The Paper servers can only send their registration requests into the data channel and assume that the proxy has received them. As such, if any RC-Paper information is invalid and prevents the server from registering, that information will be shown on RC-Velocity and not RC-Paper. RC-Paper will not know if it has been registered unless players start joining it.
