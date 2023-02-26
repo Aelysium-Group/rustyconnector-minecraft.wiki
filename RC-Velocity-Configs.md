@@ -236,8 +236,6 @@ message-tunnel:
 
 #
 # The tunnel whitelist.
-# To disable the whitelist, set it to be:
-# whitelist: []
 #
 # By listing IP addresses here. The plugin will NEVER accept messages if they don't contain one of these IP Addresses!
 # If you know exactly which IP Addresses you want to allow messages from. You can whitelist them here!
@@ -253,8 +251,6 @@ message-tunnel:
 
 #
 # The tunnel denylist.
-# To disable the denylist, set it to be:
-# denylist: []
 #
 # By listing IP addresses here. The plugin will NEVER accept messages containing one of these IP Addresses!
 #
@@ -296,7 +292,7 @@ boot-commands:
 # This section doesn't care about whether other plugins on the proxy have started yet!
 #
     commands:
-      - "rc registerAll"
+      - "rc register all"
 
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -321,7 +317,10 @@ hearts:
 #
 # Time, in seconds, between sending out a ping and expecting a pong.
 # Servers will also send their current player count with their pong response. This way, if the proxy
-# somehow unsyncs it's player count from the actual count, it can be corrected.
+# somehow unsyncs its player count from the actual count, it can be corrected.
+#
+# We have not experienced any form of player count desyncing during testing.
+# But having this extra measure will still help prevent any freak accidents.
 #
         interval: 30
 #
