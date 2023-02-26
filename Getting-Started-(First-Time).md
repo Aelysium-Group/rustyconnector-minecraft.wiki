@@ -34,7 +34,7 @@ Load the latest version of RustyConnector into your Velocity server! RC-Velocity
 - Start up your server. This will cause RC-Velocity to load the initial [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) for you to start configuring.
 - The plugin will generate a private key in the console for you to use for your plugin. Make sure that this remains private and isn't shared with anybody!
 - Open [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) and under `private-key` enter your private key.
-- Set up your RC families (Read read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `default-family` to match whichever family should be your default.
+- Set up your RC families (Read read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `root-family` to match whichever family should be your default.
 - Add your [Redis](https://github.com/Aelysium-Group/rusty-connector/wiki/Redis) information.
 - Restart your velocity server.
 
