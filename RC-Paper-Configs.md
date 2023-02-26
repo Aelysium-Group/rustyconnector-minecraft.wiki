@@ -113,7 +113,7 @@ server:
 ############################################################
 #
 # The name of the family that this plugin should be registered into.
-# If this name does not match one of the names listed on your proxy; yhis server will not get registered.
+# If this name does not match one of the names listed on your proxy; this server will not get registered.
 #
     family: "lobby"
 
