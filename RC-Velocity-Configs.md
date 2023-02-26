@@ -1,8 +1,8 @@
 # Contents
-- [config.yml](config.yml)
-- [logger.yml](logger.yml)
-- [whitelist.yml Generic](whitelist.yml)
-- [family.yml Generic](family.yml)
+- [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml)
+- [logger.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#loggeryml)
+- [whitelist.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#whitelistyml)
+- [family.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
 
 ## config.yml
 ```yml
