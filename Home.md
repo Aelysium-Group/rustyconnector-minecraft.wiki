@@ -21,7 +21,7 @@ If you run into an issue or need help setting up RC, join our [Discord server](h
 
 ## Want to request a feature?
 We accept feature requests from paying Discord members!
-Join our [Discord server](join.aelysium.group) and let us know what features you’d like to see!
+Join our [Discord server](http://join.aelysium.group/) and let us know what features you’d like to see!
 
 # FAQ
 
@@ -29,19 +29,19 @@ Join our [Discord server](join.aelysium.group) and let us know what features you
 Hey everyone, this is Nathan :)
 I’ve been a Minecraft admin for almost 10 years now. I totally understand where everyone is coming from.
 I’ll explain why I decided to charge for support. This is not a topic I’m willing to discuss or negotiate so don’t waste your time trying.
-I can promise everybody that I will work my absolute best to develop my plugins as high quality as I am able. I’m always trying to speak to fellow developers and try to improve my code whenever I can.
 I spend lots of time and effort trying to make these plugins easy to work with and make them very versatile.
-That said, I have a full time job and I’m also in college. I have bills to pay and a life to live. Unfortunately maintaining a plug-in is the most expensive thing I can do because my time equals money (more than you know). Not exactly the best move on the board.
+That said, I have a full time job and I’m also in college. I have bills to pay and a life to live. Unfortunately maintaining a plug-in is the most expensive thing I can do with my time. Not exactly the best move on the board.
 
-However I made a really cool plugin and I wanted to share it with everyone for free!
-I decided that I would spend time making a rather extensive wiki and well written config files so that anyone with half a brain would be able to make the plugins work.
-Because of this, simply reading the wiki will be enough for most advanced to expert system devs to be able to set up a RustyConnector network.
+To offset this, I decided that I could pursue an attempt of making some money off of it.
+In short, the system works like this:
+Excluding bugs, if users have issues or suggestions that take my time to address, I will charge for that time spent.
+I've made a pretty extensive Wiki which many will be able to simply reference in order to setup RC. However, if you need additional assistance, I'll offer my services personally :)
 
-This system means that, if you know what you’re doing, you don’t have to pay anything and you can use the plug-in rather easily. However, if you aren’t sure what you’re doing and therefore need assistance, then you would pay for that assistance.
+This system means that, if you know what you’re doing, you don’t have to pay anything and you can use the plug-in rather easily. However, if you aren’t sure what you’re doing and therefore need assistance, then you would pay for that assistance. (Just like how the real world works.)
 In other words, when you don’t take up my time, you don’t have to pay me, but when you start taking up my time, you then need to pay me.
-This is why I charge for new feature requests [new features = my time] and vise versa [plug-in help and support = my time]
 
-However, if you ever have legitimate bugs, I believe that support for bug fixing should always be free. It just makes sense! Even tho fixing a bug will take up my time, I owe it to you if you are using my software. So please if you believe you have a truly legitimate bug, join the discord server and let me know!
+That said, if you ever have legitimate bugs, I believe that support for bug fixing should always be free. It just makes sense! Even tho fixing a bug will take up my time, I owe it to you if you are using my software. So please if you believe you have a truly legitimate bug, join the discord server and let me know!
+I still have a life and can't instantly address bugs, however I'll still try to make time to take care of them.
 
 ## “Why isn’t your plugin open source?”
 To be honest I’m a little scared, I’ve spent lots of time working on this plugin and I don’t want someone else to come and steal all of my hard work. I’ve had a lot of my friends and fellow developers review my code because I want it to be awesome. I can assure you that I’ve tried my best to make sure my code is well written and clean.
