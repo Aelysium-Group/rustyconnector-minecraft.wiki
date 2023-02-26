@@ -4,5 +4,92 @@ By grouping servers into families you are able to assign load balancers and fami
 Let's dive in!
 
 ## How do they work?
-You configure your families in `config.yml` from there RustyConnector will create a custom config for your family in the `families` folder. This config will allow you to make further edits to your family!
-If you remove a family from `config.yml` that family will no-longer be registered on RustyConnector and servers will no longer be able to register to it.
+You configure your families in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), from there RustyConnector will create [a custom config](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your family in the `families` folder. This config will allow you to make further edits to your family!
+If you remove a family from [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) that family will no longer be registered on RustyConnector and servers will no longer be able to register to it.
+When you setup your families you must define which family will be your `default-family`. This family is the one that players will automatically load into when they log onto your network.
+
+## Thinking in terms of "families"
+In traditional Minecraft management, you know each server individually by name and you would send players to a specific server.
+When working in an RC Network; you should be thinking in terms of families instead of individual servers.
+You aren't sending players to a specific HUB server anymore. Instead, you send those players to the `hub` family and they will be funneled into the best server for them.
+
+If you're working with stateful Minecraft servers (like survival) you can simply make a family for each individual Minecraft server. We may implement a better solution in the future, but for the time being, the following is a perfectly acceptable family configuration:
+```yml
+families:
+  - "hub"
+  - "survival-p1"
+  - "survival-p2"
+  - "survival-p3"
+  - "survival-p4"
+  - "survival-p5"
+  - "creative-plots"
+  - "spleef"
+  - "pvp"
+  - "dev"
+```
+
+## [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
+Once you add a family name to [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), RC-Velocity will make a dedicated [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your family. The name of the file will be the name that you set in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml).
+
+### Load Balancing
+#### Algorithm
+Every family in RustyConnector has its own dedicated load balancer.
+By default, the load balancer will use the [Round Robin Algorithm](https://www.nginx.com/resources/glossary/round-robin-load-balancing/) however you can also use a [Least Connection Algorithm](https://docs.citrix.com/en-us/citrix-adc/current-release/load-balancing/load-balancing-customizing-algorithms/leastconnection-method.html) if you'd like.
+
+Additionally, you can set your algorithm to consider weighted values when it sorts. When the load balancer is weighted you can set the `weight` value in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml) to cause specific servers to gain priority over others.
+
+In the future, we plan to implement additional algorithms, for now tho we have two total.
+
+#### Persistence
+Persistence is a feature that will cause RC-Velocity to attempt to connect a player to a specific family multiple times before giving up. Consider the following family layout:
+```yml
+algorithm: LEAST_CONNECTION
+weighted: true
+persistence: true
+attempts: 5
+   ---| 1. [VIP-whitelist](127.0.0.1:25565) [20 (40 <> 50) w-1000] <<<<<
+   ---| 2. [PrimaryServer1](127.0.0.1:25566) [40 (40 <> 50) w-100]
+   ---| 3. [PrimaryServer2](127.0.0.1:25567) [45 (40 <> 50) w-100]
+   ---| 4. [BackupServer1](127.0.0.1:25568) [3 (40 <> 50) w-0]
+```
+
+In the example above, we have four servers registered to a family with a Least Connection Algorithm.
+One of the servers has its own whitelist allowing only VIP players to join it.
+Additionally, all servers have a soft-cap of `40` and a hard-cap of `50`. Servers 2 and 3 are both maxed out for regular players.
+
+If a player were to attempt to join this family here's a step by step of what would happen:
+1. Player attempts to connect to `VIP-whitelist` connection fails. Persistence kicks in. One attempt has been used. Persistence cause's the player's connection to now operate via Round Robin algorithm (this way it will always attempt to connect to a different server until its attempts are used up)
+2. Player attempts to connect to PrimaryServer1. Connection fails. Second attempt has been used.
+3. Player attempts to connect to PrimaryServer2. Connection fails. Third attempt has been used.
+4. Player attempts to connect to BackupServer1. Connection succeeds. Persistence shut's off.
+5. Family insertion point returns to original position.
+
+The whole operation happens in a split second and will go unnoticed by your end-users.
+This system is particularly useful for music events when you want to have VIP, such as artists and sponsors, auto-route to a VIP server. You can weight the VIP server to be at the top of the family queue and enable persistence. Any players that join the family will automatically bounce over the VIP server and fall into one of the public servers.
+
+If a player runs out of persistence attempts before they can be connected to a server; their attempt to connect to the specific family will fail.
+
+#### Reading the load balancer in the console
+The messages in the load balancer console can be cryptic. Consider the following:
+```yml
+   ---| 1. [VIP-whitelist](127.0.0.1:25565) [20 (40 <> 50) w-1000] <<<<<
+   ---| 2. [PrimaryServer1](127.0.0.1:25566) [40 (40 <> 50) w-100]
+   ---| 3. [PrimaryServer2](127.0.0.1:25567) [45 (40 <> 50) w-100]
+   ---| 4. [BackupServer1](127.0.0.1:25568) [3 (40 <> 50) w-0]
+```
+Not much is very clear to the human eye. These messages have been written to compress as much useful information together as we can. Because of this so let's look at another version that shows what each data point represents:
+```yml
+   ---| 1. [ server-name ]( address ) [player-count (player-soft-cap <> player-hard-cap) server-weight] <<<<< insertion-point
+   ---| 2. [ server-name ]( address ) [player-count (player-soft-cap <> player-hard-cap) server-weight]
+```
+- `server-name` | Represents the server name set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml).
+- `address` | Represents the server address set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml)
+- `player-count` | Represents the current player count on this server.
+- `player-soft-cap` | Represents the soft cap of this server, set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml)
+- `player-hard-cap` | Represents the hard cap of this server, set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml)
+- `server-weight` | Represents the weight level of this server, set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml)
+- `insertion-point` | Shows which server a player will attempt to connect to first if they joined that family at that specific moment in time.
+
+## Don't use `/server`
+Like, actually don't. We have not tested this command and it could totally mess up the flow of RustyConnector!
+Instead, use the built-in `/rc send` command that ships with RC-Paper!
