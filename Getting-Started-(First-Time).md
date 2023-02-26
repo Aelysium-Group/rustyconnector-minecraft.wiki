@@ -25,6 +25,7 @@ RC-Velocity completely replaces the `[servers]` part of your `velocity.toml` con
 As such, once your RC network is built and ready to go, you won't have to open this config anymore to manage your servers.
 That said, Velocity **REQUIRES** that you have at least one server defined in it.
 If you are a larger network and want to have a backup in case something happens and RC-Velocity fails, you could set this default server to be a fallback server. Otherwise, feel free to just set this to a loopback address like `127.0.0.1:0`.
+It should be noted that RC is built to be reliable. The only point it should be able to fail and shutdown is on-boot or during a config reload request. At runtime, RC shouldn't be able to shutdown.
 
 ## Getting Started
 ### Setting Up RC-Velocity
