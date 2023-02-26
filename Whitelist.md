@@ -2,6 +2,9 @@ RustyConnector allows you to set whitelists for your entire network, specific fa
 
 With RustyConnector whitelists, you can create as many pre-defined whitelists as you like. Switching between these whitelists is as easy as changing the name of the whitelist to use inside of your [RC-Velocity config](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) or inside of an [RC-Velocity family config](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml).
 
+You can also reload whitelists dynamically using a reload [Command](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands).
+Use `/rc reload` to see available reload commands.
+
 # Network Wide Whitelists
 - In [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) on RC-Velocity, go to the `whitelist` section.
 - Set `enabled` to `true`
