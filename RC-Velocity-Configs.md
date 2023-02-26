@@ -5,6 +5,7 @@
 - [family.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
 
 ## config.yml
+[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
 ```yml
 ###########################################################################################################
 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -346,6 +347,7 @@ hearts:
 ```
 
 ## logger.yml
+[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -498,6 +500,7 @@ console-icons:
 ```
 
 ## family.yml
+[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -630,6 +633,7 @@ whitelist:
 ```
 
 ## whitelist.yml
+[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
