@@ -1,15 +1,14 @@
 So you’d like to switch to RustyConnector?
 Here’s a crash course on how to get started!
 
-## Installation
-First things first, let’s understand how the plug-in works.
+First thing first, let’s understand how the plug-in works.
 
+## How it works
 Creating a RustyConnector network involves setting up RC on your Velocity server as well as on your individual Paper servers.
 We refer to the Velocity version of RustyConnector as simply: “RC-Velocity” in these docs and the Paper version of RustyConnector as: “RC-Paper.”
 
 Additionally, you will need to set up a Redis database so that your servers can talk to each other! Anytime “data channel” or “message” is mentioned, we are referring to the Redis database.
 
-## How it works
 All RustyConnector communication happens over the Redis database connection.
 RC-Velocity is the main powerhouse of your RustyConnector Network. On boot, RC-Velocity will load your configs and begin listening for RC-Paper servers on the data channel.
 Anytime an RC-Paper server boots, RC-Paper will automatically send a registration request to RC-Velocity. RC-Velocity will compare its private key to that of RC-Paper and if it matches, RC-Paper will be registered into one of the predefined server families. (You can read up on Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family))
