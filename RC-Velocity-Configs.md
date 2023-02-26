@@ -4,6 +4,8 @@
 - [whitelist.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#whitelistyml)
 - [family.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
 
+A "Generic" config is a template that is copied and pasted into a config with a name different from what's listed. (You might have a family config named `lobby.yml` instead of `family.yml`)
+
 ## config.yml
 [Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
 ```yml
