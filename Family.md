@@ -11,7 +11,7 @@ When you setup your families you must define which family will be your `root-fam
 ## Thinking in terms of "families"
 In traditional Minecraft management, you know each server individually by name and you would send players to a specific server.
 When working in an RC Network; you should be thinking in terms of families instead of individual servers.
-You aren't sending players to a specific HUB server anymore. Instead, you send those players to the `hub` family and they will be funneled into the best server for them.
+You aren't sending players to a specific hub server anymore. Instead, you send those players to the `hub` family and they will be funneled into the best server for them.
 
 If you're working with stateful Minecraft servers (like survival) you can simply make a family for each individual Minecraft server. We may implement a better solution in the future, but for the time being, the following is a perfectly acceptable family configuration:
 ```yml
@@ -29,7 +29,7 @@ families:
 ```
 
 ## [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
-Once you add a family name to [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), RC-Velocity will make a dedicated [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your family. The name of the file will be the name that you set in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml).
+Once you add a family name to [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), RC-Velocity will make a dedicated [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your that specific family. The name of the file will be the name that you set in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml).
 
 ### Load Balancing
 #### Algorithm
@@ -38,7 +38,7 @@ By default, the load balancer will use the [Round Robin Algorithm](https://www.n
 
 Additionally, you can set your algorithm to consider weighted values when it sorts. When the load balancer is weighted you can set the `weight` value in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml) to cause specific servers to gain priority over others.
 
-In the future, we plan to implement additional algorithms, for now tho we have two total.
+In the future, we plan to implement additional algorithms, for now though we have two total.
 
 #### Persistence
 Persistence is a feature that will cause RC-Velocity to attempt to connect a player to a specific family multiple times before giving up. Consider the following family layout:
