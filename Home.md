@@ -3,15 +3,18 @@
 Meet RustyConnector! The premier Velocity player and server manager!
 RustyConnector operates via Redis messaging to communicate with sub-servers. Once you've configured your server groups, called *families*, all you have to do is set up your sub-servers and they'll auto-register to your proxy whenever they're ready! You'll never have to touch your `velocity.toml` again when adding new servers to your network!
 
-> Collect servers together into server families with built-in load balancing!
-> 
-> Create network-wide, family-wide, and individual server whitelists!
-> 
-> Support for multiple whitelist configurations!
-> 
-> Never again will you have to manually configure servers into your Velocity proxy with *server auto-registration*!
-> 
-> Ultra fast data-transmission with Redis integration!
+
+- ✅ Built for large networks
+- ✅ Register brand new servers to the proxy during runtime
+- ✅ Blazing fast data transmission with Redis integration
+- ✅ Create pre-defined whitelist configs and activate them dynamically
+- ✅ Register similar servers into families with family-level whitelists and load balancing
+- ✅ Automatically unregister frozen servers from the proxy
+- ✅ Set soft and hard player limits for servers
+- ✅ Whitelist players based on permission, Username, UUID, or IP Address
+- ✅ Works with LuckPerms-Velocity
+- ✅ Works with Kubernetes
+- ✅ Create network-wide whitelists
 
 ## Need Support?
 If you run into an issue or need help setting up RC, join our [Discord server](http://join.aelysium.group/) and get support!
