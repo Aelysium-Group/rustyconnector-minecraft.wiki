@@ -55,4 +55,6 @@ That said, I am my own developer and I have no intentions of changing my policie
 Unless your Velocity server is maxing out on RAM, this is not physically possible. RustyConnector doesn't actually deal with player connections. All it does is tell Velocity where to connect players. Velocity handles all of the connection details itself.
 If your network is lagging, check to make sure that your Velocity server isn't overloaded! It might be time to scale horizontally!
 
-If you have thousands of RC-Paper servers registered to your proxy, it isn't impossible for RC-Velocity to use lots of RAM during load balancing and such. If you run into this issue be sure to check that your config files are set realistically.
+## "do you have plans to support other servers like Bungeecord, Spigot, or Sponge?"
+If there is enough interest in supporting a different server type, I'll certainly look into making it happen!
+Regarding Spigot and Bungeecord. Frankly, they are older server software that are slowly being replaced by Velocity and Paper. As such, I'm not entirely interested in supporting them. However, just because of principle I may go and provide support for Spigot. We'll see what people want :)
