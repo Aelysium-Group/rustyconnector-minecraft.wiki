@@ -1,6 +1,5 @@
-![Aelysium Wordmark Image](https://github.com/Aelysium-Group/.github/blob/main/images/RustyConnector-banner-50_27.png?raw=true)
-[![Aelysium](https://badgen.net/discord/members/jAZkAXf7zT)](https://discord.gg/jAZkAXf7zT)
-# RustyConnector
+![Aelysium Wordmark Image](https://github.com/Aelysium-Group/.github/blob/main/images/rustyconnector-wordmark.png?raw=true)
+# Wiki
 Meet RustyConnector! The premier Velocity player and server manager!
 RustyConnector operates via Redis messaging to communicate with sub-servers. Once you've configured your server groups, called *families*, all you have to do is set up your sub-servers and they'll auto-register to your proxy whenever they're ready! You'll never have to touch your `velocity.toml` again when adding new servers to your network!
 
