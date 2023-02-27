@@ -6,7 +6,7 @@
 
 `/rc family <family name> sort` | Tell the family to completely resort itself in accordance with its load-balancing algorithm.
 
-`/rc family <family name> resetIndex` | Reset the family's input to the first server in the family.
+`/rc family <family name> resetIndex` | Reset the family's insertion point to the first server in the family queue.
 
 `/rc message get <message ID>` | View a specific message.
 
