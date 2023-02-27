@@ -50,3 +50,9 @@ In the future I may gain the courage to make it public but for now I’m going t
 Yes! If you’re interested in sponsoring me please get in touch!
 I’ve spent lots of time working on the programs I’ve written and being able to be paid for the time I’ve spent would be wonderful.
 That said, I am my own developer and I have no intentions of changing my policies and way of doing things simply because someone wants me to.
+
+## "RustyConnector is making my players lag!"
+Unless your Velocity server is maxing out on RAM, this is not physically possible. RustyConnector doesn't actually deal with player connections. All it does is tell Velocity where to connect players. Velocity handles all of the connection details itself.
+If your network is lagging, check to make sure that your Velocity server isn't overloaded! It might be time to scale horizontally!
+
+If you have thousands of RC-Paper servers registered to your proxy, it isn't impossible for RC-Velocity to use lots of RAM during load balancing and such. If you run into this issue be sure to check that your config files are set realistically.
