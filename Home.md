@@ -49,7 +49,7 @@ In the future I may gain the courage to make it public but for now I’m going t
 If you are a high-profile developer or work for a medium/large network. Please get in touch! I'd possibly be willing to grant you the ability to review my code and even provide feedback if there are areas of improvement you see. I'm not opposed to constructive criticism, I just don't want to deal with a bunch of random noobs at this moment in time :)
 
 ## “Are you open to being sponsored?”
-Yes! If you’re interested in sponsoring me please get in touch!
+Yes! If you’re interested in sponsoring me please get in touch via [Discord](https://join.aelysium.group)!
 I’ve spent lots of time working on the programs I’ve written and being able to be paid for the time I’ve spent would be wonderful.
 That said, I am my own developer and I have no intentions of changing my policies and way of doing things simply because someone wants me to.
 
