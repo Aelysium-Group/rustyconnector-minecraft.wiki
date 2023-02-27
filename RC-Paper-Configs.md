@@ -31,6 +31,7 @@ A "Generic" config is a template that is copied and pasted into a config with a 
 #                                                                                                         #
 #                                                                                                         #
 #                                        Welcome to RustyConnector!                                       #
+#                            https://github.com/Aelysium-Group/rusty-connector                            #
 #                                                                                                         #
 #                            -------------------------------------------------                            #
 #                                                                                                         #
@@ -43,7 +44,7 @@ A "Generic" config is a template that is copied and pasted into a config with a 
 #                               | https://join.aelysium.group/                                            #
 #                            -------------------------------------------------                            #
 #                                                                                                         #
-#                                          Produced by: Aelysium                                          #
+#                                     Produced by: Aelysium | Nathan M.                                   #
 #                                                                                                         #
 #                            -------------------------------------------------                            #
 #                                                                                                         #
@@ -55,8 +56,6 @@ A "Generic" config is a template that is copied and pasted into a config with a 
 # And that's the last thing anyone wants :)
 #
 config-version: 1
-
-
 
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -71,12 +70,6 @@ config-version: 1
 # This value should match what is set in your proxy.
 #
 private-key: ""
-#
-# The public key associated with the private key.
-#
-# This key should match what is set in your proxy.
-#
-public-key: ""
 
 server:
 #
@@ -113,9 +106,9 @@ server:
 ############################################################
 #
 # The name of the family that this plugin should be registered into.
-# If this name does not match one of the names listed on your proxy; this server will not get registered.
+# If this name does not match one of the names listed on your proxy; yhis server will not get registered.
 #
-    family: "lobby"
+    family: ""
 
 #########################
 #     Load Balancing    #
@@ -169,7 +162,7 @@ server:
 # so that you don't run into issues creating new servers and registering them.
 #
 redis:
-    host: "localhost"
+    host: ""
     port: 3306
     password: "password"
 
