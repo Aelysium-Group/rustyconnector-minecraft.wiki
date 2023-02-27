@@ -38,7 +38,7 @@ I've made a pretty extensive Wiki which many will be able to simply reference in
 This system means that, if you know what you’re doing, you don’t have to pay anything and you can use the plug-in rather easily. However, if you aren’t sure what you’re doing and therefore need assistance, then you would pay for that assistance. (Just like how the real world works.)
 In other words, when you don’t take up my time, you don’t have to pay me, but when you start taking up my time, you then need to pay me.
 
-That said, if you ever have legitimate bugs, I believe that support for bug fixing should always be free. It just makes sense! Even tho fixing a bug will take up my time, I owe it to you if you are using my software. So please if you believe you have a truly legitimate bug, join the discord server and let me know!
+That said, if you ever have legitimate bugs, I believe that support for bug fixing should always be free. It just makes sense! Even though fixing a bug will take up my time, I owe it to you if you are using my software. So please if you believe you have a truly legitimate bug, join the discord server and let me know!
 I still have a life and can't instantly address bugs, however I'll still try to make time to take care of them.
 
 ## “Why isn’t your plugin open source?”
