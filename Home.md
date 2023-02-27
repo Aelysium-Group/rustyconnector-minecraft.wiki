@@ -57,6 +57,6 @@ That said, I am my own developer and I have no intentions of changing my policie
 Unless your Velocity server is maxing out on RAM, this is not physically possible. RustyConnector doesn't actually deal with player connections. All it does is tell Velocity where to connect players. Velocity handles all of the connection details itself.
 If your network is lagging, check to make sure that your Velocity server isn't overloaded! It might be time to scale horizontally!
 
-## "do you have plans to support other servers like Bungeecord, Spigot, or Sponge?"
+## "Do you have plans to support other servers like Bungeecord, Spigot, or Sponge?"
 If there is enough interest in supporting a different server type, I'll certainly look into making it happen!
 Regarding Spigot and Bungeecord. Frankly, they are older server software that are slowly being replaced by Velocity and Paper. As such, I'm not entirely interested in supporting them. However, just because of principle I may go and provide support for Spigot. We'll see what people want :)
