@@ -42,14 +42,7 @@ This system means that, if you know what you’re doing, you don’t have to pay
 In other words, when you don’t take up my time, you don’t have to pay me, but when you start taking up my time, you then need to pay me.
 
 That said, if you ever have legitimate bugs, I believe that support for bug fixing should always be free. It just makes sense! Even though fixing a bug will take up my time, I owe it to you if you are using my software. So please if you believe you have a truly legitimate bug, join the discord server and let me know!
-I still have a life and can't instantly address bugs, however I'll still try to make time to take care of them.
-
-## “Why isn’t your plugin open source?”
-To be honest I’m a little scared, I’ve spent lots of time working on this plugin and I don’t want someone else to come and steal all of my hard work. I’ve had a lot of my friends and fellow developers review my code because I want it to be awesome. I can assure you that I’ve tried my best to make sure my code is well written and clean.
-
-In the future I may gain the courage to make it public but for now I’m going to keep my code private.
-
-If you are a high-profile developer or work for a medium/large network. Please get in touch! I'd possibly be willing to grant you the ability to review my code and even provide feedback if there are areas of improvement you see. I'm not opposed to constructive criticism, I just don't want to deal with a bunch of random noobs at this moment in time :)
+I still have a life and can't instantly address bugs, however, I'll still try to make time to take care of them.
 
 ## “Are you open to being sponsored?”
 Yes! If you’re interested in sponsoring me please get in touch via [Discord](https://join.aelysium.group)!
