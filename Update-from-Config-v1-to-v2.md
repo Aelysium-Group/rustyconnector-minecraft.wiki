@@ -1,0 +1,1 @@
+On this page, we will walk you through how to update your config from v1 to v2!
