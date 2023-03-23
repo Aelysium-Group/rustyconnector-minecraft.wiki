@@ -6,5 +6,5 @@ View which plugin versions correspond with which config versions.
 You can click on any of the upgrade buttons to see the docs on how to update your config to a specific version.
 | Config Version      | Plugin Versions | Upgrade |
 | -----------         | -----------     | ------- |
-| 1                   | beta-0.3.0      |  |
-| 2                   | beta-0.4.0      | [![Wiki](https://badgen.net/badge/From/v0.3.0%20(Beta)/red?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki) |
+| v1                  | beta-0.3.0      |  |
+| v2                  | beta-0.4.0      | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki) |
