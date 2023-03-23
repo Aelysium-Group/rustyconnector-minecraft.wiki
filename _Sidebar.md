@@ -12,4 +12,4 @@
   - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs)
 ## [Commands](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands)
 ## [Permissions](https://github.com/Aelysium-Group/rusty-connector/wiki/Permissions)
-## [Config Migration](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migrations)
+## [Config Migration](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
