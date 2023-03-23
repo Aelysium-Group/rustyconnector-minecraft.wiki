@@ -9,4 +9,4 @@ You can click on any of the upgrade buttons to see the docs on how to update you
 | v1                  | beta-0.3.0      |  |
 | v2                  | beta-0.4.0      | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki) |
 
-If you don't want to worry about trying to re-configure your configs. You can simply delete all your config files and RustyConnector will generate new files in the version that it needs. From there you can re-configure RustyConnector to your needs.
+If you don't want to worry about trying to update your configs. You can simply delete all your config files and RustyConnector will generate new files in the version that it needs. From there you can re-configure RustyConnector to your needs.
