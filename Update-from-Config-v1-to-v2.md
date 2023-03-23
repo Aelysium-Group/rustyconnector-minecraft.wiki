@@ -70,4 +70,4 @@ tpa:
 
 ### Conclusion
 The update from v1 to v2 isn't a large one, but it's enough to break some things. You should be able to boot up RustyConnector now!
-While the first step should've covered this, just in case; make sure you've updated the `version` node on your velocity and paper servers so that it is `version: 2`.
+While the first step should've covered this, just in case; make sure you've updated the `version` node on your velocity and paper servers so that it is now `version: 2`. This will tell RustyConnector that you have finished updating your configs and it can try parsing them!
