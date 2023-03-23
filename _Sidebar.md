@@ -9,7 +9,7 @@
   - [Load Balancing](https://github.com/Aelysium-Group/rusty-connector/wiki/Family#load-balancing)
 ## [Commands](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands)
 ## [Permissions](https://github.com/Aelysium-Group/rusty-connector/wiki/Permissions)
-## Configs
+## [Configs](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
   - [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs)
   - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs)
 ## [Config Migration](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
