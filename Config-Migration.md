@@ -11,5 +11,5 @@ If you don't want to worry about trying to update your configs. You can simply d
 
 | Config Version      | Plugin Versions | Upgrade |
 | -----------         | -----------     | ------- |
-| v1                  | beta-0.3.0      |  |
-| v2                  | beta-0.4.0      | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki) |
+| [v1](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v1)                  | v0.3.0 (beta)     |  |
+| [v2](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | v0.4.0 (beta)     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki) |
