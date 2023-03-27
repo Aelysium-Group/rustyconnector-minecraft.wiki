@@ -92,5 +92,4 @@ Not much is very clear to the human eye. These messages have been written to com
 - `insertion-point` | Shows which server a player will attempt to connect to first if they joined that family at that specific moment in time.
 
 ## Don't use `/server`
-Like, actually don't. We have not tested this command and it could totally mess up the flow of RustyConnector!
-Instead, use the built-in `/rc send` command that ships with RC-Paper!
+RustyConnector specifically disables the `/server` command. Instead, you can use `/rc send` to send players to different families or servers.
