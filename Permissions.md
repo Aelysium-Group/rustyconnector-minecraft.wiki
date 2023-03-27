@@ -20,4 +20,6 @@
 **NOTE:** The hard cap bypass permissions will automatically bypass soft-cap as well.
 
 ## Commands
-All commands must be sent from the console. There's no need for command permissions.
+Unless otherwise stated; all commands must be sent from the console. There's no need for command permissions.
+
+`rustyconnector.command.tpa` | Allows a player to use the `/tpa` command. (Assuming that command is enabled within a respective family)
