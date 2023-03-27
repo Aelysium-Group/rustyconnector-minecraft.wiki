@@ -93,3 +93,4 @@ Not much is very clear to the human eye. These messages have been written to com
 
 ## Don't use `/server`
 RustyConnector specifically disables the `/server` command. Instead, you can use `/rc send` to send players to different families or servers.
+However, if you're trying to use `/rc send` to send players to specific servers you should stop yourself. If you're using RustyConnector, you should really be [thinking in terms of families](#thinking-in-terms-of-families) otherwise you're throwing away a number of benefits that RustyConnector provides to you.
