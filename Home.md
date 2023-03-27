@@ -12,6 +12,7 @@ RustyConnector operates via Redis messaging to communicate with sub-servers. Onc
 - ✅ Automatically unregister frozen servers from the proxy
 - ✅ Set soft and hard player limits for servers
 - ✅ Whitelist players based on permission, Username, UUID, or IP Address
+- ✅ Allow players to /tpa between servers
 - ✅ Works with LuckPerms-Velocity
 - ✅ Works with Kubernetes
 - ✅ Create network-wide whitelists
