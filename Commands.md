@@ -18,10 +18,16 @@
 
 `/rc reload` | Shows different reload options for you to try.
 
+`/rc send <username> <family name>` | Sends a player to a specific family.
+
+`/rc send server <username> <server name>` | Sends a player to a specific server (ignores family load balancer, whitelist, and server soft/hard caps)
+
+`/tpa` | Teleport to another player within the family. (Works across servers within that family.)
+
 # RustyConnector Paper
 All paper commands are only allowed to be sent from the console. If you want to allow players to send from one family to another, use a plugin like EssentialsX or CMI to make a command alias.
 
-`/rc send <player name> <family name>` | Sends a player to a specific family.
+`/rc send <username> <family name>` | Sends a player to a specific family.
 
 `/rc register` | Attempts to register the server to the proxy.
 
