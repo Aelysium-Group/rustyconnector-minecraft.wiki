@@ -54,4 +54,4 @@ Load RustyConnector onto your Paper server! Preferably make sure that the RustyC
 It's important to take note that RC is specifically written in a top-down way. Paper servers never actually know if the Velocity server is listening. The Paper servers can only send their registration requests into the data channel and assume that the proxy has received them. As such, if any RC-Paper information is invalid and prevents the server from registering, that information will be shown on RC-Velocity and not RC-Paper. RC-Paper will not know if it has been registered unless players start joining it.
 
 Everything should be working now! Try joining!
-In order to switch between the families in your RC-Velocity, you'll need to use the [`/rc send` Command](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands) from RC-Paper's console. Currently, there isn't a way to send players from the proxy, this feature may be added in the future.
+In order to switch between the families in your RC-Velocity, you'll need to use the [`/rc send` Command](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands).
