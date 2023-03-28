@@ -38,7 +38,6 @@ Load the latest version of RustyConnector into your Velocity server! RC-Velocity
 - Restart your velocity server.
 
 RC-Velocity will process your information and create [family configs](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for each family that you've defined. Be sure to take a look at these configs and make changes to them as you see fit.
-If this is your first time working with RC, more likely than not, the default settings will work fine for you.
 
 At this point, we are now ready to set up RC-Paper!
 
