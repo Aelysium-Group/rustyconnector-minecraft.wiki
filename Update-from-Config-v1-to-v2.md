@@ -11,11 +11,11 @@ The following configuration files have not been functionally affected by this up
 ## Walkthrough
 ### Updating the version node
 In v2, we've changed the `config-version` node to just `version`.
-- Navigate to [config.yml (RC-Velocity)](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) and change `config-version: 1` to `version: 2`.
-- Navigate to [config.yml (RC-Paper)](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml) and change `config-version: 1` to `version: 2`.
+- Navigate to [config.yml (RC-Velocity)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2#configyml-velocity) and change `config-version: 1` to `version: 2`.
+- Navigate to [config.yml (RC-Paper)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2#configyml-paper) and change `config-version: 1` to `version: 2`.
 
 ### Adding TPA to family.yml
-At the bottom of each of your [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml); paste the following:
+At the bottom of each of your [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2#familyyml-velocity); paste the following:
 ```yml
 tpa:
 ############################################################
