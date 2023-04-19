@@ -1,0 +1,1 @@
+This page will walk you thought how to make a discord webhook.
