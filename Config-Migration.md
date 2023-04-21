@@ -9,6 +9,13 @@ We do not provide "leap upgrade" documentation. If you wish to upgrade between m
 
 If you don't want to worry about trying to update your configs. You can simply delete all your config files and RustyConnector will generate new files in the version that it needs. From there you can re-configure RustyConnector to your needs.
 
+# RC-Velocity Config Versions
+| Config Version      | Plugin Versions | Upgrade |
+| -----------         | -----------     | ------- |
+| [Config v1](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v1)                  | v0.3.0 (beta)     |  |
+| [Config v2 (Latest)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | v0.4.0 (beta)     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
+
+# RC-Paper Config Versions
 | Config Version      | Plugin Versions | Upgrade |
 | -----------         | -----------     | ------- |
 | [Config v1](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v1)                  | v0.3.0 (beta)     |  |
