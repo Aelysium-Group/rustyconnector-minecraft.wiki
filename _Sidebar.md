@@ -1,4 +1,4 @@
-![Wiki Version](https://badgen.net/badge/Wiki%20Version/v0.4.1%20(Beta)/orange)
+[![Wiki Version](https://badgen.net/github/release/Aelysium-Group/rusty-connector?label=Wiki%20Version)](https://github.com/Aelysium-Group/rusty-connector/releases)
 ## [Home](https://github.com/Aelysium-Group/rusty-connector/wiki)
 ## [FAQ](https://github.com/Aelysium-Group/rusty-connector/wiki#faq)
 ## [Getting Started](https://github.com/Aelysium-Group/rusty-connector/wiki/Getting-Started-(First-Time))
