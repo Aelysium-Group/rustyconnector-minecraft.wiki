@@ -53,7 +53,7 @@ Available options are:
   </tr>
   <tr>
     <td><code>player_join_network</code></td>
-    <td>When a player successfully joins a server on the network.</td>
+    <td>When a player successfully joins a server when they connect to the network.</td>
     <td><code>proxy</code> <code>family</code></td>
   </tr>
   <tr>
