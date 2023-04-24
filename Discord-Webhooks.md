@@ -23,57 +23,89 @@ Available options are:
   </tr>
 </table> 
 
-## Available Alerts
+## Alerts
+Alerts will only fire if they're used in the correct scope.
+
+### Scope: Proxy
  <table>
   <tr>
     <th>Alert Name</th>
     <th>Trigger</th>
-    <th>Available Scopes</th>
   </tr>
   <tr>
-    <td colspan="3" style="text-align: center;"><b>Servers</b></th>
+    <td colspan="2" style="text-align: center;"><b>Servers</b></th>
   </tr>
   <tr>
     <td><code>register_all</code></td>
     <td>When the proxy sends a request for all servers to register themselves.</td>
-    <td><code>proxy</code></td>
   </tr>
   <tr>
     <td><code>server_register</code></td>
-    <td>When a server successfully registers to a family in the proxy.</td>
-    <td><code>proxy</code> <code>family</code></td>
+    <td>When a server registers to the proxy.</td>
   </tr>
   <tr>
     <td><code>server_unregister</code></td>
-    <td>When a server successfully unregisters from the proxy.</td>
-    <td><code>proxy</code> <code>family</code></td>
+    <td>When a server unregisters from the proxy.</td>
   </tr>
   <tr>
-    <td colspan="3" style="text-align: center;"><b>Players</b></th>
-  </tr>
-  <tr>
-    <td><code>player_join_network</code></td>
-    <td>When a player successfully joins a server when they connect to the network.</td>
-    <td><code>proxy</code> <code>family</code></td>
-  </tr>
-  <tr>
-    <td><code>player_leave_network</code></td>
-    <td>When a player leaves the network.</td>
-    <td><code>proxy</code> <code>family</code></td>
+    <td colspan="2" style="text-align: center;"><b>Players</b></th>
   </tr>
   <tr>
     <td><code>player_join</code></td>
-    <td>When a player successfully joins a server.</td>
-    <td><code>proxy</code> <code>family</code></td>
+    <td>When a player successfully connects to the proxy.</td>
   </tr>
   <tr>
     <td><code>player_leave</code></td>
-    <td>When a player leaves a server.</td>
-    <td><code>proxy</code> <code>family</code></td>
+    <td>When a player leaves the proxy.</td>
+  </tr>
+  <tr>
+    <td><code>player_join_family</code></td>
+    <td>When a player joins a family.</td>
+  </tr>
+  <tr>
+    <td><code>player_leave_family</code></td>
+    <td>When a player leaves a family.</td>
+  </tr>
+  <tr>
+    <td><code>player_switch_server</code></td>
+    <td>When a player switches from one server in the proxy to another.</td>
+  </tr>
+  <tr>
+    <td><code>player_switch_family</code></td>
+    <td>When a player switches from one family in the proxy to another.</td>
+  </tr>
+</table> 
+
+### Scope: Family
+ <table>
+  <tr>
+    <th>Alert Name</th>
+    <th>Trigger</th>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center;"><b>Servers</b></th>
+  </tr>
+  <tr>
+    <td><code>server_register</code></td>
+    <td>When a server successfully registers to the family.</td>
+  </tr>
+  <tr>
+    <td><code>server_unregister</code></td>
+    <td>When a server successfully unregisters from the family.</td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center;"><b>Players</b></th>
+  </tr>
+  <tr>
+    <td><code>player_join</code></td>
+    <td>When a player successfully connects to the family.</td>
+  </tr>
+  <tr>
+    <td><code>player_leave</code></td>
+    <td>When a player leaves the family.</td>
   </tr>
   <tr>
     <td><code>player_switch</code></td>
-    <td>When a player switches from one server in the network to another. Also includes family information.</td>
-    <td><code>proxy</code></td>
+    <td>When a player switches from one server in the family to another.</td>
   </tr>
 </table> 
