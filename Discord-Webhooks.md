@@ -87,7 +87,7 @@ Alerts will only fire if they're used in the correct scope.
   </tr>
   <tr>
     <td><code>register_all</code></td>
-    <td>When `/rc register family <family name>` is used.</td>
+    <td>When <code>/rc register family <family name></code> is used.</td>
   </tr>
   <tr>
     <td><code>server_register</code></td>
