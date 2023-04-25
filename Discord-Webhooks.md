@@ -86,6 +86,10 @@ Alerts will only fire if they're used in the correct scope.
     <td colspan="2" style="text-align: center;"><b>Servers</b></th>
   </tr>
   <tr>
+    <td><code>register_all</code></td>
+    <td>When `/rc register family <family name>` is used.</td>
+  </tr>
+  <tr>
     <td><code>server_register</code></td>
     <td>When a server successfully registers to the family.</td>
   </tr>
