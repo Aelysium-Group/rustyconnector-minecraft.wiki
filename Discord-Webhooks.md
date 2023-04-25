@@ -74,6 +74,10 @@ Alerts will only fire if they're used in the correct scope.
     <td><code>player_switch_family</code></td>
     <td>When a player switches from one family in the proxy to another.</td>
   </tr>
+  <tr>
+    <td><code>disconnect_catch</code></td>
+    <td>When a player disconnects or is kicked from a family and the root family catches them before they're kicked from the proxy.</td>
+  </tr>
 </table> 
 
 ### Scope: Family
