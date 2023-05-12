@@ -112,8 +112,35 @@ mysql:
 ```
 Similarly to Redis, MySQL does not require that you provide a password.
 
-### 5. Add inversion to whitelists
-A new feature in v3 is inversion. By inverting a whitelist configuration, it will opperate as a blacklist!
+### 5. Adjust the hearts
+To better reflect the current operating system that RustyConnector uses we're changing `hearts` to `services`. Inside of your config.yml go to `hearts`. Replace it and it's proceeding comment with the following:
+```yml
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Services                          #
+#                                                          #
+#               ---------------------------                #
+# | Services are small, in-built applications that         #
+# | carry out specific duties within RustyConnector        #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+services:
+```
+Also just above `server-lifecycle` adjust the comment to say:
+```yml
+#
+# Manages the lifecycles of servers.
+#
+# Also manages the lifecycle of a player's home server if you are using Static Families.
+#
+```
+
+Expect to see more updates to the `services` section in future RC versions.
+
+### 6. Add inversion to whitelists
+A new feature in v3 is inversion. By inverting a whitelist configuration, it will operate as a blacklist!
 Paste the following into the very bottom of all of your whitelist configurations.
 ```yml
 ############################################################
@@ -130,8 +157,8 @@ Paste the following into the very bottom of all of your whitelist configurations
 inverted: false
 ```
 
-### 6. Update config version
-Inside of both your Velocity config.yml and Paper config.yml set `version: 3`. You should now be ready to start your server again!
+### 7. Update config version
+Inside both your Velocity config.yml and Paper config.yml set `version: 3`. You should now be ready to start your server again!
 
 ## Conclusion
 Config v3 adds a ton of amazing new features! Some items that we didn't look at here include the new `webhooks.yml` and also the addition of static families! If you used a scalar family in the past for a stateful minecraft gamemode (like survival or create) try giving the new static families a shot!
