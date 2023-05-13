@@ -1,13 +1,20 @@
 # Contents
-- [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml)
-- [logger.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#loggeryml)
-- [whitelist.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#whitelistyml)
-- [family.yml Generic](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
+## RC-Velocity
+- [config.yml](#configyml-velocity)
+- [logger.yml](#loggeryml-velocity)
+- [whitelist.yml Generic](#whitelistyml-velocity)
+- [family.scalar.yml Generic](#familyscalaryml-velocity)
+- [family.static.yml Generic](#familystaticyml-velocity)
+- [webhooks.yml](#webhooksyml-velocity)
+## RC-Paper
+- [config.yml](#configyml-paper)
 
 A "Generic" config is a template that is copied and pasted into a config with a name different from what's listed. (You might have a family config named `lobby.yml` instead of `family.yml`)
 
-## config.yml
-[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
+All RustyConnector versions now have a `private.key` file which will generate with them. This file should contain nothing except for the private key that you want to use.
+
+## config.yml (Velocity)
+[Back to top](#contents)
 ```yml
 ###########################################################################################################
 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -56,30 +63,12 @@ A "Generic" config is a template that is copied and pasted into a config with a 
 #|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
 ###########################################################################################################
 #
-# Do not touch this value, it might totally mess up your entire plugin!
-# And that's the last thing anyone wants :)
+# If you need help updating your configs from an older version;
+# take a look at our config migration docs:
 #
-config-version: 1
-
-############################################################
-#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
-#                         General                          #
-#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
-############################################################
-
-#########################
-#      Private Key      #
-#########################
+# https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration
 #
-# Private key is used to validate messages.
-# This way external users can't appear and send messages.
-# This value should be changed periodically for security purposes.
-#
-# To generate a new key, set the string to be empty and the plugin will send a new key in console on next restart.
-#
-# DO NOT EVER SHARE THIS KEY!
-#
-private-key: ""
+version: 3
 
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -96,33 +85,52 @@ private-key: ""
 #                                                          #
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
 ############################################################
+families:
 
 #
 # The root family. Once a player connects and is validated.
 # This is the family that they will automatically be routed to.
 #
-# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# YOUR ROOT FAMILY MUST BE DEFINED IN THE families ARRAY IN ORDER TO WORK
-# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# The root family will ALWAYS be defined as a `scalar` family.
+# Having a root family defined as `static` is not currently possible
 #
-#
-root-family: "lobby"
+    root-family:
+        name: "lobby"
 
 #
-# The families array.
-# Define as many families here as you'd like!
-# After defining your list of families, restart the plugin, and it will auto-generate the config files you'll need.
-# If you remove a family from this list, the plugin will no longer use that family, and you can safely delete its
-# config files from your server.
+# If a player is kicked or disconnected from a family in this proxy.
+# Should the root family catch them? If not, they will disconnect from the whole network.
+# This setting is great if you want a player to join back into the lobby if they get kicked from
+# a gamemode or sub-family.
 #
-# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# Make sure you also list your "root-family" in this list as well!
-# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        catch-disconnecting-players: false
+
+#########################
+#    Scalar Families    #
+#########################
 #
-families:
-  - "lobby"
-  - "survival"
-  - "creative"
+# Families defined here are optimized for stateless minecraft gamemodes.
+# They support various load balancing algorithms and auto-scaling.
+#
+    scalar:
+        - "skywars"
+        - "kitpvp"
+
+#########################
+#    Static Families    #
+#########################
+#
+# Families defined here are optimized for stateful minecraft gamemodes.
+# When players join a static family, their initial server will be memorized, and they'll be connected
+# back into that server on future family connections as well.
+#
+# To define a new static family change static from `static: []` to:
+#
+# static:
+#       - "family name"
+#       - "family name"
+#
+    static: []
 
 
 ############################################################
@@ -140,6 +148,7 @@ families:
 redis:
     host: ""
     port: 3306
+    user: "default"
     password: "password"
 
 #
@@ -148,6 +157,19 @@ redis:
 # You probably won't break anything, but you generally just shouldn't touch things you don't understand.
 #
     data-channel: "rustyConnector-sync"
+
+#########################
+#         MySQL         #
+#########################
+#
+# MySQL is required in order for static families to operate properly
+#
+mysql:
+    host: ""
+    port: 3306
+    user: "root"
+    password: "password"
+    database: "RustyConnector"
 
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -291,21 +313,20 @@ boot-commands:
 
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
-#                          Hearts                          #
+#                        Services                          #
 #                                                          #
 #               ---------------------------                #
-# | Hearts are certain processes that run every specific   #
-# | interval! They can be enabled, disabled, and adjusted  #
-# | here.                                                  #
-#                                                          #
-# | All intervals are in seconds.                          #
+# | Services are small, in-built applications that         #
+# | carry out specific duties within RustyConnector        #
 #               ---------------------------                #
 #                                                          #
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
 ############################################################
-hearts:
+services:
 #
 # Manages the lifecycles of servers.
+#
+# Also manages the lifecycle of a player's home server if you are using Static Families.
 #
     server-lifecycle:
         enabled: true
@@ -339,8 +360,8 @@ hearts:
         interval: 20
 ```
 
-## logger.yml
-[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
+## logger.yml (Velocity)
+[Back to top](#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -352,11 +373,8 @@ hearts:
 # | and does not appear in your console when               #
 # | something happens!                                     #
 #                                                          #
-# | One of our biggest pet peeves is plugins that default  #
-# | with everything turned on, and then you have to spend  #
-# | hours to turn it all off. Because of this, everything  #
-# | in this config is off by default except for            #
-# | certain important messages,                            #
+# | Everything in this config is off by default            #
+# | except for certain important messages.                 #
 #               ---------------------------                #
 #                                                          #
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -489,12 +507,12 @@ console-icons:
     pong: "<<<<|"
 ```
 
-## family.yml
-[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
+## family.scalar.yml (Velocity)
+[Back to top](#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
-#                         Family                           #
+#                      Scalar Family                       #
 #                                                          #
 #               ---------------------------                #
 # | Families are a collection of servers. To register      #
@@ -620,10 +638,355 @@ whitelist:
 # You can include the ".yml" at the end of the name below if you'd like. It doesn't matter either way.
 #
     name: "whitelist-template"
+
+tpa:
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                           TPA                            #
+#                                                          #
+#               ---------------------------                #
+# | Should players inside this family be able to tpa       #
+# | to each other across servers?                          #
+# | If player1 is in one server and player2 is in another  #
+# | server; player1 will connect to the new server and     #
+# | then teleport to player2's coordinates.                #
+#                                                          #
+# | If both players are in the same server, player1 will   #
+# | just automatically teleport to player1.                #
+#                                                          #
+#   NOTE: This command is player facing!                   #
+#                                                          #
+#               ----------------------------               #
+#                        Permission:                       #
+#                rustyconnector.command.tpa                #
+#               ----------------------------               #
+#                          Usage:                          #
+#              /tpa <target players username>              #
+#               ----------------------------               #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+    enabled: false
+
+#
+# Should the tpa consider player caps before attempting to teleport?
+# If false, the player must match the player caps of the server they
+# are attempting to connect to.
+#
+    ignore-player-cap: false
+
+#
+# How many minutes a pending tpa request can exist for before it expires.
+# Players are not allowed to issue new tpa requests if they already have one pending.
+#
+# If a player's tpa request is accepted or denied before it expires, they will
+# be able to issue a new tpa request immediately.
+# Otherwise, they must wait for their current request to expire before issuing a new one.
+#
+# Players will receive a notification in-chat once their request expires.
+#
+# `request-lifetime` is in minutes.
+#
+    request-lifetime: 5
 ```
 
-## whitelist.yml
-[Back to top](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#contents)
+## family.static.yml (Velocity)
+[Back to top](#contents)
+```yml
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                      Static Family                       #
+#                                                          #
+#               ---------------------------                #
+# | Families are a collection of servers. To register      #
+# | new servers into a family, you need to configure       #
+# | your sub-servers appropriately.                        #
+#                                                          #
+# | If your sub-servers use family names that don't match  #
+# | what you define in config.yml, they will               #
+# | not be registered.                                     #
+#                                                          #
+# | In this config you can manage this family's            #
+# | load-balancing, whitelist, and more!                   #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                     First Connection                     #
+#                                                          #
+#               ---------------------------                #
+# | When players first connect to a static family, they    #
+# | will be routed to the best server based on the         #
+# | family's load balancing algorithm (just like scalar    #
+# | families.)                                             #
+#                                                          #
+# | Once the player is routed to the proper server,        #
+# | that server will be linked to that player and anytime  #
+# | the player joins the family in the future, they'll     #
+# | be connected to that specific server.                  #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+first-connection:
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                      Load Balancing                      #
+#                                                          #
+#               ---------------------------                #
+# | Load balancing is the system through which networks    #
+# | manage player influxes by spreading out players        #
+# | across various server nodes.                           #
+#                                                          #
+# | In static families, load balancing only effects the    #
+# | first time a player connects to the family.            #
+# | Once the player connects for the first time, the       #
+# | server they connected to will be remembered and        #
+# | they'll be joined to that server on                    #
+# | consecutive connections in the future too.             #
+#                                                          #
+# | The server that get's linked to a player is called     #
+# | that player's "Home Server".                           #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+    load-balancing:
+
+#
+# If set to `true`. the load balancer will attempt to put players into the servers with the highest `weight`
+# `weight` is defined in the individual server configs on RustyConnector-paper.
+#
+# If multiple server are set to be the same weight level, the load balancer will use `algorithm` on those servers
+# until they have been filled. It will then step to the next, lower, weight level and continue.
+#
+        weighted: false
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Algorithm                         #
+#                                                          #
+#               ---------------------------                #
+# | Depending on your needs, you might want to balance     #
+# | player influxes in various ways.                       #
+# | RustyConnector currently supports the following.       #
+# | balancing algorithms if there are other algorithms     #
+# | you'd like to see in the future, let us know!          #
+#                                                          #
+#  ⚫ LEAST_CONNECTION -                                   #
+#             Connects players to the server with the      #
+#             the fewest players currently connected.      #
+#             This mode is best if you want evenly         #
+#             distributed players across all servers.      #
+#  ⚫ ROUND_ROBIN -                                        #
+#             Every time a connection occurs, the next     #
+#             server in the load balancer will be queued   #
+#             for the next connection.                     #
+#             Once the load balancer reaches the end of    #
+#             the server queue, the load balancer will     #
+#             loop back to the beginning and start again.  #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+        algorithm: ROUND_ROBIN
+
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                       Persistence                        #
+#                                                          #
+#               ---------------------------                #
+# | Persistence defines whether or not the load balancer   #
+# | should give up if it's first attempt to connect a      #
+# | player to this family fails.                           #
+# | If this is off, the player will have to manually       #
+# | try again if the attempt fails.                        #
+# | If this is on, the load balancer will keep trying      #
+# | until it's number of attempts has exceeded `attempts`  #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+        persistence:
+            enabled: false
+
+#
+# This is how many times the load balancer will attempt to connect a player to this family before giving up.
+# If you have lots of servers in this family with whitelists, it might be better to increase this value.
+#
+# Set to -1 for the family to never give up. (In most cases this isn't really the best idea)
+#
+            attempts: 5
+
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                 Consecutive Connections                  #
+#                                                          #
+#               ---------------------------                #
+# | When a player connects to the family again after       #
+# | already connecting at least once, they'll be routed    #
+# | Directly to their home server if it's available.       #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+consecutive-connections:
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#            If The Home Server is Unavailable             #
+#                                                          #
+#               ---------------------------                #
+# | If the home server is unavailable, what should happen  #
+# | to the player?                                         #
+#                                                          #
+#  ⚫ CANCEL_CONNECTION_ATTEMPT -                          #
+#             Stop the player from connecting to this      #
+#             family. Tell them that their server is       #
+#             unavailable and that they should try again   #
+#             later.                                       #
+#  ⚫ ASSIGN_NEW_HOME -                                    #
+#             Connect the player to the load balancer and  #
+#             give them a new home server.                 #
+#             This option does not display an error to     #
+#             the player.                                  #
+#  ⚫ CONNECT_WITH_ERROR -                                 #
+#             Connect the player to a random server in     #
+#             the family (in accordance with the load      #
+#             balancing algorithm) and inform them that    #
+#             their home server was unavailable.           #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+    home-server:
+        if-unavailable: CANCEL_CONNECTION_ATTEMPT
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Expiration                        #
+#                                                          #
+#               ---------------------------                #
+# | Set whether a player's home server should expire       #
+# | after a certain amount of time.                        #
+# | Set to "NEVER" if you don't want a player's home       #
+# | server to ever expire.                                 #
+# | Otherwise, set it as a number of months,               #
+# | days, or hours.                                        #
+#                                                          #
+#   The time formats don't care if you:                    #
+#       - Use shorthand versions ("d" instead of "day")    #
+#       - Use plurals ("Day" versus "Days")                #
+#       - Use caps ("day" versus "DAY")                    #
+#       - Use whitespaces ("1d" versus "1 d")              #
+#               ---------------------------                #
+#                         Examples                         #
+#                                                          #
+#       "30 Months" - To expire after 30 months.           #
+#       "2d" - To expire after 2 days.                     #
+#       "1 hour" - To expire after 1 hour.                 #
+#                                                          #
+#               ---------------------------                #
+#                           NOTE                           #
+#       If you activate expiration (changing it from       #
+#       `NEVER` to an actual value.)                       #
+#       Any already existing home servers which were       #
+#       originally set as `NEVER` will be updated to       #
+#       expire at `expiration` amount of time from now.    #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+        expiration: NEVER
+
+whitelist:
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Whitelist                         #
+#                                                          #
+#               ---------------------------                #
+# | RustyConnector attempts to be as flexible as possible  #
+# | when configuring whitelists!                           #
+# | To setup a whitelist, you'll need to navigate to the   #
+# | "whitelists" folder and follow the directions in the   #
+# | provided whitelist-template.                           #
+#                                                          #
+# | More often than not, you will have multiple whitelist  #
+# | configurations that you may want to switch between     #
+# | during various points in your network's lifetime.      #
+# | This system allows you to set up as many pre-defined   #
+# | whitelists as you'd like, and enable or switch between #
+# | then whenever you want!                                #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+    enabled: false
+
+#
+# The name of the whitelist configuration file in your "whitelists" folder.
+# You can include the ".yml" at the end of the name below if you'd like. It doesn't matter either way.
+#
+    name: "whitelist-template"
+
+tpa:
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                           TPA                            #
+#                                                          #
+#               ---------------------------                #
+# | Should players inside this family be able to tpa       #
+# | to each other across servers?                          #
+# | If player1 is in one server and player2 is in another  #
+# | server; player1 will connect to the new server and     #
+# | then teleport to player2's coordinates.                #
+#                                                          #
+# | If both players are in the same server, player1 will   #
+# | just automatically teleport to player1.                #
+#                                                          #
+#   NOTE: This command is player facing!                   #
+#                                                          #
+#               ----------------------------               #
+#                        Permission:                       #
+#                rustyconnector.command.tpa                #
+#               ----------------------------               #
+#                          Usage:                          #
+#              /tpa <target players username>              #
+#               ----------------------------               #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+    enabled: false
+
+#
+# Should the tpa consider player caps before attempting to teleport?
+# If false, the player must match the player caps of the server they
+# are attempting to connect to.
+#
+    ignore-player-cap: false
+
+#
+# How many minutes a pending tpa request can exist for before it expires.
+# Players are not allowed to issue new tpa requests if they already have one pending.
+#
+# If a player's tpa request is accepted or denied before it expires, they will
+# be able to issue a new tpa request immediately.
+# Otherwise, they must wait for their current request to expire before issuing a new one.
+#
+# Players will receive a notification in-chat once their request expires.
+#
+# `request-lifetime` is in minutes.
+#
+    request-lifetime: 5
+```
+
+
+## whitelist.yml (Velocity)
+[Back to top](#contents)
 ```yml
 ############################################################
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
@@ -750,8 +1113,8 @@ countries:
 # | to join this family, enable this value!                #
 #                                                          #
 #   rustyconnector.whitelist.<whitelist name>              #
-# | Gives a player permission to pass the
-# | specific whitelist.
+# | Gives a player permission to pass the                  #
+# | specific whitelist.                                    #
 #                                                          #
 #   rustyconnector.whitelist.*                             #
 # | Gives a player permission to pass all whitelists.      #
@@ -781,7 +1144,6 @@ message: "You aren't whitelisted on this server!"
 #                         Strict                           #
 #                                                          #
 #               ---------------------------                #
-#                                                          #
 # | Set if the whitelist is strict or not.                 #
 #                                                          #
 # | If `true` then a player must match all                 #
@@ -794,4 +1156,264 @@ message: "You aren't whitelisted on this server!"
 #||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
 ############################################################
 strict: false
+
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Inverted                          #
+#                                                          #
+#               ---------------------------                #
+# | Inverting a whitelist will cause it to operate as      #
+# | a blacklist.                                           #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+inverted: false
+```
+
+## webhooks.yml (Velocity)
+[Back to top](#contents)
+```yml
+#################################################################################
+#|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                                Discord Webhooks                               #
+#                                                                               #
+#                          ---------------------------                          #
+#                                                                               #
+# | Webhooks allow you to connect directly into Discord                         #
+# | and send messages to specific channels.                                     #
+#                                                                               #
+# | You can use this file to configure as many webhooks                         #
+# | as you want!                                                                #
+#                                                                               #
+#                          ---------------------------                          #
+#                                                                               #
+# | First time working with this file?                                          #
+# | Check out our setup docs:                                                   #
+#                                                                               #
+#    https://github.com/Aelysium-Group/rusty-connector/wiki/Discord-Webhooks    #
+#                                                                               #
+#                          ---------------------------                          #
+#                                                                               #
+#|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#################################################################################
+
+enabled: false
+
+webhooks:
+    - name: "Proxy Webhook"
+      url: "https://example.com/"
+      scope: PROXY
+      flags:
+          - "register_all"
+
+    - name: "Family Webhook"
+      url: "https://example.com/"
+      scope: FAMILY
+      target-family: "lobby"
+      flags:
+          - "player_join"
+```
+
+## config.yml (Paper)
+[Back to top](#contents)
+```yml
+###########################################################################################################
+#|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+###########################################################################################################
+#                                                                                                         #
+#   /███████                           /██                                                                #
+#  | ██__  ██                         | ██                                                                #
+#  | ██  \ ██  /██   /██   /███████  /██████    /██   /██                                                 #
+#  | ███████/ | ██  | ██  /██_____/ |_  ██_/   | ██  | ██                                                 #
+#  | ██__  ██ | ██  | ██ |  ██████    | ██     | ██  | ██                                                 #
+#  | ██  \ ██ | ██  | ██  \____  ██   | ██ /██ | ██  | ██                                                 #
+#  | ██  | ██ |  ██████/  /███████/   |  ████/ |  ███████                                                 #
+#  |__/  |__/  \______/  |_______/     \___/    \____  ██                                                 #
+#                                               /██  | ██                                                 #
+#                                              |  ██████/                                                 #
+#    /██████                                    \______/                /██                               #
+#   /██__  ██                                                          | ██                               #
+#  | ██  \__/   /██████   /███████   /███████    /██████    /███████  /██████     /██████    /██████      #
+#  | ██        /██__  ██ | ██__  ██ | ██__  ██  /██__  ██  /██_____/ |_  ██_/    /██__  ██  /██__  ██     #
+#  | ██       | ██  \ ██ | ██  \ ██ | ██  \ ██ | ████████ | ██         | ██     | ██  \ ██ | ██  \__/     #
+#  | ██    ██ | ██  | ██ | ██  | ██ | ██  | ██ | ██_____/ | ██         | ██ /██ | ██  | ██ | ██           #
+#  |  ██████/ |  ██████/ | ██  | ██ | ██  | ██ |  ███████ |  ███████   |  ████/ |  ██████/ | ██           #
+#   \______/   \______/  |__/  |__/ |__/  |__/  \_______/  \_______/    \___/    \______/  |__/           #
+#                                                                                                         #
+#                                                                                                         #
+#                                        Welcome to RustyConnector!                                       #
+#                            https://github.com/Aelysium-Group/rusty-connector                            #
+#                                                                                                         #
+#                            -------------------------------------------------                            #
+#                                                                                                         #
+# | RustyConnector is your go-to load-balancer and     | Built for usage on high-traffic networks;        #
+# | player manager for Minecraft networks!             | RustyConnector is meant to be scalable and easy  #
+#                                                      | to maintain!                                     #
+#                                                                                                         #
+#                               | If you ever need assistance setting up your                             #
+#                               | plugin come join us in our discord server:                              #
+#                               | https://join.aelysium.group/                                            #
+#                            -------------------------------------------------                            #
+#                                                                                                         #
+#                                     Produced by: Aelysium | Nathan M.                                   #
+#                                                                                                         #
+#                            -------------------------------------------------                            #
+#                                                                                                         #
+###########################################################################################################
+#|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+###########################################################################################################
+#
+# If you need help updating your configs from an older version;
+# take a look at our config migration docs:
+#
+# https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration
+#
+version: 3
+
+server:
+#
+# This field is required.
+# The name of this server.
+# This is mostly used to help you identify this server when reading your proxy logs.
+#
+# Names between multiple servers are allowed to be duplicate, though this is not suggested.
+#
+    name: ""
+
+#
+# This field is required.
+# Enter the address of this server! This address should match what a player would enter if they were trying to
+# connect directly to this server. Make sure you also include the port number!
+#
+# Example: 127.0.0.1:25565
+#
+    address: ""
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                Family and Load Balancing                 #
+#                                                          #
+#               ---------------------------                #
+# | Families are a collection of servers. To register      #
+# | new servers into a family, you need to configure       #
+# | your sub-servers appropriately.                        #
+#                                                          #
+# | If your sub-servers use family names that don't match  #
+# | what you define in your  proxy, they will not          #
+# | be registered.                                         #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+#
+# The name of the family that this plugin should be registered into.
+# If this name does not match one of the names listed on your proxy; yhis server will not get registered.
+#
+    family: ""
+
+#########################
+#     Load Balancing    #
+#########################
+#
+# If the family that this server is associated with has load balancing which involves "weight" you can set this server's weight level here.
+# When servers are added to a weighted family. The family will first add players to the servers with the highest weight.
+#
+    weight: 0
+
+#########################
+#      Player Caps      #
+#########################
+    player-cap:
+#
+# The soft player cap will define, at what point, this server should stop accepting regular players.
+# This allows you to mark the server as "full" while still allowing extra space for VIP and staff.
+#
+# To allow players to join past this point, you can give them one of two permissions:
+# rustyconnector.softCapBypass - Bypass the soft cap of any server on this network
+# rustyconnector.<family name>.softCapBypass - Bypass the soft cap of any server inside of this family
+#
+        soft: 20
+
+#
+# The hard player cap is the point at which no more players are allowed to join the server.
+# if you wish to still allow high-level staff to access a server at hard player cap. You can grant them the permission:
+# rustyconnector.hardCapBypass - Bypass the hard cap of any server on this network
+# rustyconnector.<family name>.hardCapBypass - Bypass the hard cap of any server inside of this family. This also bypasses the soft cap too.
+#
+        hard: 30
+
+#
+# NOTE: If you set soft-player-cap to be the same number as hard-player-cap.
+#       This server will run in player-limit mode. In which case, once player count
+#       reaches the defined value, no more players will be allowed to enter.
+#
+# rustyconnector.<family name>.* - Bypass the hard and soft cap of the family.
+#
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                          Redis                           #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+
+#
+# Redis is required in order to provide quick and easy syncing between the proxy and sub-servers
+#
+# Every server that you define will connect to your Redis database. Make sure your database has enough available "connections"
+# so that you don't run into issues creating new servers and registering them.
+#
+redis:
+    host: ""
+    port: 3306
+    user: "default"
+    password: "password"
+
+#
+# The name of the data channel that information should be sent over.
+# If you don't know what this is, don't mess with it! The default value here is fine.
+# You probably won't break anything, but you generally just shouldn't touch things you don't understand.
+#
+# NOTE: Make sure that, if you do change this. It matches the data-channel that is set in your proxy!
+#
+    data-channel: "rustyConnector-sync"
+
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                        Whitelist                         #
+#                                                          #
+#               ---------------------------                #
+# | At this time RustyConnector-paper provides support for #
+# | Minecraft's built in whitelist!                        #
+# | If RustyConnector attempts to connect a player to a    #
+# | server with a whitelist and the attempt fails,         #
+# | the attempt will then act in accordance with           #
+# | `load-balancing.persistence` set in                    #
+# | your family's config.                                  #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+
+############################################################
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+#                    Register on Boot                      #
+#                                                          #
+#               ---------------------------                #
+# | Change this setting to decide if this server should    #
+# | issue a registration request once it's                 #
+# | finished booting up.                                   #
+#                                                          #
+# | If this is set to `false`, the only way this server    #
+# | can get registered is if the proxy issues a            #
+# | register all request.                                  #
+# | Or if this server sends a registration request to      #
+# | the proxy via the `rc register` command.               #
+#               ---------------------------                #
+#                                                          #
+#||||||||||||||||||||||||||||||||||||||||||||||||||||||||||#
+############################################################
+register-on-boot: true
 ```
