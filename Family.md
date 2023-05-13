@@ -6,33 +6,48 @@ Let's dive in!
 ## How do they work?
 You configure your families in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), from there RustyConnector will create [a custom config](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your family in the `families` folder. This config will allow you to make further edits to your family!
 If you remove a family from [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) that family will no longer be registered on RustyConnector and servers will no longer be able to register to it.
-When you setup your families you must define which family will be your `root-family`. This is the family that players will automatically load into when they log onto your network.
+When you setup your families you must define a family as your `root-family`. This is the family that players will automatically load into when they log onto your network.
 
 ## Thinking in terms of "families"
 In traditional Minecraft management, you know each server individually by name and you would send players to a specific server.
 When working in an RC Network; you should be thinking in terms of families instead of individual servers.
-You aren't sending players to a specific hub server anymore. Instead, you send those players to the `hub` family and they will be funneled into the best server for them.
-
-If you're working with stateful Minecraft servers (like survival) you can simply make a family for each individual Minecraft server. We may implement a better solution in the future, but for the time being, the following is a perfectly acceptable family configuration:
-```yml
-families:
-  - "hub"
-  - "survival-p1"
-  - "survival-p2"
-  - "survival-p3"
-  - "survival-p4"
-  - "survival-p5"
-  - "creative-plots"
-  - "spleef"
-  - "pvp"
-  - "dev"
-```
+You aren't sending players to a specific hub server anymore. Instead, you send those players to the `hub` family and THAT family will decide what server it routes players to.
 
 ## [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml)
 Once you add a family name to [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml), RC-Velocity will make a dedicated [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for your that specific family. The name of the file will be the name that you set in [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml).
 
-### Load Balancing
-#### Algorithm
+- - -
+
+# Scalar Families
+Scalar families are specifically built to work best for stateless Minecraft servers. Scalar families don’t care about anything other than connecting a player to the family.
+## On connect
+When a player connects to a Scalar family, it will consolidate the load balancer and connect the player to the best server for them.
+If a player connects to the family, leaves, and connects again. There’s no guarantee that the player will be connected to the same server twice.
+## Features
+- Load Balancing
+- Cross-server TPA
+- Family Specific Whitelist
+
+- - -
+
+# Static Families
+Static families are specifically built to work best for statefull Minecraft servers. Static families will attempt to connect players to the same server as the one they joined when they first connected to the family.
+## On first connection
+When a player connects to a Static Family for the first time, it will consolidate the load balancer and connect the player to the best server for them. Once the player has successfully connected to the family. The server that they connected to will be saved as the Home Server for that player.
+## On consecutive connections
+When a player connects to a Static Family, the family will check if the player has a Home Server. If so, the family will connect the player back into that specific server.
+### What if the player’s home server is unavailable?
+If a player’s home server is unavailable you can configure how you want the family to behave. The family can assign a new home server, disconnect the player, or connect the player to a different server and show them an error message.
+## Features
+- Load Balancing (On first connection)
+- Home Server Recognition (Consecutive connections)
+- Cross-server TPA
+- Family Specific Whitelist
+
+- - -
+
+# Load Balancing
+## Algorithm
 Every family in RustyConnector has its own dedicated load balancer.
 By default, the load balancer will use the [Round Robin Algorithm](https://www.nginx.com/resources/glossary/round-robin-load-balancing/) however you can also use a [Least Connection Algorithm](https://docs.citrix.com/en-us/citrix-adc/current-release/load-balancing/load-balancing-customizing-algorithms/leastconnection-method.html) if you'd like.
 
@@ -40,7 +55,7 @@ Additionally, you can set your algorithm to consider weighted values when it sor
 
 In the future, we plan to implement additional algorithms, for now though we have two total.
 
-#### Persistence
+## Persistence
 Persistence is a feature that will cause RC-Velocity to attempt to connect a player to a specific family multiple times before giving up. Consider the following family layout:
 ```yml
 algorithm: LEAST_CONNECTION
@@ -70,7 +85,7 @@ This system is particularly useful for music events when you want to have VIP, s
 
 If a player runs out of persistence attempts before they can be connected to a server; their attempt to connect to the specific family will fail.
 
-#### Reading the load balancer in the console
+## Reading the load balancer in the console
 The messages in the load balancer console can be cryptic. Consider the following:
 ```yml
    ---| 1. [VIP-whitelist](127.0.0.1:25565) [20 (40 <> 50) w-1000] <<<<<
@@ -91,6 +106,8 @@ Not much is very clear to the human eye. These messages have been written to com
 - `server-weight` | Represents the weight level of this server, set in RC-Paper's [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs#configyml)
 - `insertion-point` | Shows which server a player will attempt to connect to first if they joined that family at that specific moment in time.
 
-## Don't use `/server`
+- - -
+
+# Don't use `/server`
 RustyConnector specifically disables the `/server` command. Instead, you can use `/rc send` to send players to different families or servers.
 However, if you're trying to use `/rc send` to send players to specific servers you should stop yourself. If you're using RustyConnector, you should really be [thinking in terms of families](#thinking-in-terms-of-families) otherwise you're throwing away a number of benefits that RustyConnector provides to you.
