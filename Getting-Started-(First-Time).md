@@ -31,9 +31,8 @@ It should be noted that RC is built to be reliable. The only point it should be 
 Load the latest version of RustyConnector into your Velocity server! RC-Velocity and RC-Paper are both contained in the same jar so no need to worry about two separate jars!
 
 - Start up your server. This will cause RC-Velocity to load the initial [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) for you to start configuring.
-- The plugin will generate a private key in the console for you to use for your plugin. Make sure that this remains private and isn't shared with anybody!
-- Open [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) and under `private-key` enter your private key.
-- Set up your RC families (Read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `root-family` to match whichever family should be your default.
+- Additionally, RC will create a file called ‘private.key’. This is the private key that will be used to validate messages. Make sure that you NEVER share this key with anyone!
+- Open [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) and set up your RC families (Read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `root-family.name` to match whichever family should be your default.
 - Add your [Redis](https://github.com/Aelysium-Group/rusty-connector/wiki/Redis) information.
 - Restart your velocity server.
 
@@ -43,7 +42,7 @@ At this point, we are now ready to set up RC-Paper!
 
 ### Setting up RC-Paper
 Load RustyConnector onto your Paper server! Preferably make sure that the RustyConnector version on your paper server is always updated to be the same as the one on your velocity server. Start the server and allow RC-Paper to generate a [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs).
-- Copy the private key from RC-Velocity and paste it into `private-key` in RC-Paper. __The private key from RC-Paper MUST match the private key from RC-Velocity__.
+- Copy the private key from RC-Velocity and paste it into `private.key` on RC-Paper. __The private.key from RC-Paper MUST match private.key from RC-Velocity__.
 - Set `name` to whatever you'd like. Each server name should be unique so you can tell servers apart while reading logs.
 - Set `address` to equal what you would normally paste into the `velocity.toml` (for example: `127.0.0.1:25565`)
 - Set `family` to be the same name as the family you want the server to register into on RC-Velocity. If the family doesn't exist on RC-Velocity, RC-Paper will fail to register.
