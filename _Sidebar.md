@@ -10,6 +10,6 @@
 ## [Commands](https://github.com/Aelysium-Group/rusty-connector/wiki/Commands)
 ## [Permissions](https://github.com/Aelysium-Group/rusty-connector/wiki/Permissions)
 ## [Configs](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
-  - [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2#rc-velocity)
-  - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2#rc-paper)
+  - [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3#rc-velocity)
+  - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3#rc-paper)
 ## [Config Migration](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
