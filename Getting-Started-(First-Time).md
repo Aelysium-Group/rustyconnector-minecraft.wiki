@@ -30,18 +30,18 @@ It should be noted that RC is built to be reliable. The only point it should be 
 ### Setting Up RC-Velocity
 Load the latest version of RustyConnector into your Velocity server! RC-Velocity and RC-Paper are both contained in the same jar so no need to worry about two separate jars!
 
-- Start up your server. This will cause RC-Velocity to load the initial [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) for you to start configuring.
+- Start up your server. This will cause RC-Velocity to load the initial [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RustyConnector-Configs#configyml-velocity) for you to start configuring.
 - Additionally, RC will create a file called ‘private.key’. This is the private key that will be used to validate messages. Make sure that you NEVER share this key with anyone!
-- Open [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) and set up your RC families (Read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `root-family.name` to match whichever family should be your default.
+- Open [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RustyConnector-Configs#configyml-velocity) and set up your RC families (Read more about Families [here](https://github.com/Aelysium-Group/rusty-connector/wiki/Family) for more info.) Make sure you edit `root-family.name` to match whichever family should be your default.
 - Add your [Redis](https://github.com/Aelysium-Group/rusty-connector/wiki/Redis) information.
 - Restart your velocity server.
 
-RC-Velocity will process your information and create [family configs](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#familyyml) for each family that you've defined. Be sure to take a look at these configs and make changes to them as you see fit.
+RC-Velocity will process your information and create family configs for each family that you've defined. Be sure to take a look at these configs and make changes to them as you see fit.
 
 At this point, we are now ready to set up RC-Paper!
 
 ### Setting up RC-Paper
-Load RustyConnector onto your Paper server! Preferably make sure that the RustyConnector version on your paper server is always updated to be the same as the one on your velocity server. Start the server and allow RC-Paper to generate a [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Paper-Configs).
+Load RustyConnector onto your Paper server! Preferably make sure that the RustyConnector version on your paper server is always updated to be the same as the one on your velocity server. Start the server and allow RC-Paper to generate a [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RustyConnector-Configs#configyml-paper).
 - Copy the private key from RC-Velocity and paste it into `private.key` on RC-Paper. __The private.key from RC-Paper MUST match private.key from RC-Velocity__.
 - Set `name` to whatever you'd like. Each server name should be unique so you can tell servers apart while reading logs.
 - Set `address` to equal what you would normally paste into the `velocity.toml` (for example: `127.0.0.1:25565`)
