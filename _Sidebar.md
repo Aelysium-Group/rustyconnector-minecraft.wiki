@@ -13,3 +13,4 @@
   - [RC-Velocity](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3#rc-velocity)
   - [RC-Paper](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3#rc-paper)
 ## [Config Migration](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-Migration)
+## [Discord Webhooks](https://github.com/Aelysium-Group/rusty-connector/wiki/Discord-Webhooks)
