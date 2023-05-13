@@ -1,3 +1,5 @@
+This page will be updated as new config updates come out.
+
 # Contents
 ## RC-Velocity
 - [config.yml](#configyml-velocity)
