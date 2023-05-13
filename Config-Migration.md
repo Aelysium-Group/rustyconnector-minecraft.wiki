@@ -13,10 +13,12 @@ If you don't want to worry about trying to update your configs. You can simply d
 | Config Version      | Plugin Versions | Upgrade |
 | -----------         | -----------     | ------- |
 | [Config v1](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v1)                  | `v0.3.0 (beta)`     |  |
-| [Config v2 (Latest)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | `v0.4.0 (beta)`, `v0.4.1 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
+| [Config v2](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | `v0.4.0 (beta)`, `v0.4.1 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
+| [Config v3 (Latest)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3)                  | `v0.5.0 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v2/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v2-to-v3) |
 
 # RC-Paper Config Versions
 | Config Version      | Plugin Versions | Upgrade |
 | -----------         | -----------     | ------- |
 | [Config v1](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v1)                  | `v0.3.0 (beta)`     |  |
-| [Config v2 (Latest)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | `v0.4.0 (beta)`, `v0.4.1 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
+| [Config v2](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v2)                  | `v0.4.0 (beta)`, `v0.4.1 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v1/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
+| [Config v3 (Latest)](https://github.com/Aelysium-Group/rusty-connector/wiki/Config-v3)                  | `v0.5.0 (beta)`     | [![Wiki](https://badgen.net/badge/From/Config%20v2/blue?icon=codeclimate)](https://github.com/Aelysium-Group/rusty-connector/wiki/Update-from-Config-v1-to-v2) |
