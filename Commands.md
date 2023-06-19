@@ -28,6 +28,7 @@ If you want to allow players to use some commands, use a plugin like EssentialsX
 *`/tpa` | Teleport to another player within the family. (Works across servers within that family.)
 
 # RustyConnector Paper
+### NOTE: Because of an unknown bug, all RC-Paper commands must be executed using the plugin prefix: `rustyconnector-paper:rc` instead of just `rc`.
 
 `/rc send <username> <family name>` | Sends a player to a specific family.
 
