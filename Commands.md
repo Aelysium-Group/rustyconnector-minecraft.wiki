@@ -15,10 +15,6 @@ If you want to allow players to use some commands, use a plugin like EssentialsX
 
 `/rc message list` | View recent messages that have been processed.
 
-`/rc register all` | Send a request for all servers to register themselves.
-
-`/rc register family <family name>` | Send a request for all servers in a specific family to register themselves.
-
 `/rc reload` | Shows different reload options for you to try.
 
 `/rc send <username> <family name>` | Sends a player to a specific family.
@@ -26,6 +22,8 @@ If you want to allow players to use some commands, use a plugin like EssentialsX
 `/rc send server <username> <server name>` | Sends a player to a specific server (ignores family load balancer, whitelist, and server soft/hard caps)
 
 *`/tpa` | Teleport to another player within the family. (Works across servers within that family.)
+
+*`/party` | Display party based information to the player.
 
 # RustyConnector Paper
 ### NOTE: Because of an unknown bug, all RC-Paper commands must be executed using the plugin prefix: `rustyconnector-paper:rc` instead of just `rc`.

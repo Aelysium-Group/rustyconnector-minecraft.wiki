@@ -1,7 +1,7 @@
 On this page, we will walk you through how to update your config from v2 to v3!
 ## Disclaimer
 It can be a hassle going through and updating config files.
-If you'd rather just configure a fresh install of the configs instead of attempting to update your already existing ones. You can simply delete your config files and RC will generate new ones on the next boot.
+If you'd rather just configure a fresh installation of the configs instead of attempting to update your already existing ones. You can simply delete your config files and RC will generate new ones on the next boot.
 
 ## Unchanging
 All configuration files are changed in some way.
