@@ -6,22 +6,22 @@ You can also reload whitelists dynamically using a reload [Command](https://gith
 Use `/rc reload` to see available reload commands.
 
 # Network Wide Whitelists
-- In [config.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml) on RC-Velocity, go to the `whitelist` section.
+- In `config.yml` on RC-Velocity, go to the `whitelist` section.
 - Set `enabled` to `true`
 - Change the whitelist `name` to whatever you'd like (For this example, we'll call it `dev-whitelist`)
 - Restart your Velocity server
-- RC-Velocity will create a new file called `dev-whitelist.yml` inside of your `whitelists` folder. This file is loaded with the [whitelist.yml template](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#whitelistyml).
+- RC-Velocity will create a new file called `dev-whitelist.yml` inside of your `whitelists` folder. This file is loaded with the `whitelist.yml` template.
 - Open `dev-whitelist.yml`
 - Configure `dev-whitelist.yml` however you'd like.
 - Restart RC-Velocity
 
 # Family Wide Whitelists
-- In the `families` folder. Open any particular [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml)
-- Go to the `whitelist` section of your [family.yml](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#configyml)
+- In the `families` folder. Open any particular family config
+- Go to the `whitelist` section of your family config
 - Set `enabled` to `true`
 - Change the whitelist `name` to whatever you'd like (For this example, we'll call it `dev-family-whitelist`)
 - Restart your Velocity server
-- RC-Velocity will create a new file called `dev-family-whitelist.yml` inside of your `whitelists` folder. This file is loaded with the [whitelist.yml template](https://github.com/Aelysium-Group/rusty-connector/wiki/RC-Velocity-Configs#whitelistyml).
+- RC-Velocity will create a new file called `dev-family-whitelist.yml` inside of your `whitelists` folder. This file is loaded with the `whitelist.yml` template.
 - Open `dev-family-whitelist.yml`
 - Configure `dev-family-whitelist.yml` however you'd like.
 - Restart RC-Velocity

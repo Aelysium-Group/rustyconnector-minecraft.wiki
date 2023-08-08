@@ -92,7 +92,7 @@ parent-family: ""
 Assuming you've been using the `tpa` feature in your family configs; you'll need to migrate these settings to `dynamic_teleport.yml`.
 In `dynamic_teleport.yml` enable `tpa`, define which families it should be allowed in, and set the other options.
 
-Afterwards, delete the entire `tpa` block from each of your family configs.
+Afterward, delete the entire `tpa` block from each of your family configs.
 
 ### 8. Update load balancing comment in `families/family.type.yml`
 In your `families` folder, replace each comment for `load-balancing` with the following.
